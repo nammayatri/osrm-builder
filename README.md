@@ -6,6 +6,8 @@ First, fetch the latest data files:
 nix flake lock --update-input india-latest
 ```
 
+The India images (`dockerImage`, `dockerImageFoot`) and the `india-eu` image are built from India merged with Jordan.
+
 To build and load the docker image,
 
 ```sh

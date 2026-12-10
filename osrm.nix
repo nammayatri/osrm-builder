@@ -79,8 +79,14 @@ in
           inputs.netherlands-latest
         ];
 
+        india-pbf = mergePbf "india-latest.osm.pbf" [
+          inputs.india-latest
+          inputs.jordan-latest
+        ];
+
         india-europe-pbf = mergePbf "india-europe-latest.osm.pbf" [
           inputs.india-latest
+          inputs.jordan-latest
           inputs.finland-latest
           inputs.netherlands-latest
         ];
@@ -88,7 +94,7 @@ in
         osrm-data = mkOsrmData {
           name      = "osrm-data";
           dataName  = "india-latest";
-          pbf       = inputs.india-latest;
+          pbf       = india-pbf;
           profile   = "car";
           speedData = speedDataPath;
         };
@@ -100,7 +106,7 @@ in
         osrm-data-foot = mkOsrmData {
           name     = "osrm-data-foot";
           dataName = "india-latest";
-          pbf      = inputs.india-latest;
+          pbf      = india-pbf;
           profile  = "foot";
         };
 
