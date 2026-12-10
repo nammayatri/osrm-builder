@@ -29,8 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Use latest India, Finland and Netherlands OSM data
-        run: nix flake lock --update-input india-latest --update-input finland-latest --update-input netherlands-latest
+      - name: Use latest India, Jordan, Finland and Netherlands OSM data
+        run: nix flake lock --update-input india-latest --update-input jordan-latest --update-input finland-latest --update-input netherlands-latest
 
       - name: Build all flake outputs
         run: om ci
@@ -43,11 +43,11 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | crane auth login ${DOCKER_REGISTRY} -u "${{ github.actor }}" --password-stdin
 
           # <package>:<tag suffix> -- one image name, variants told apart by tag:
-          #   dockerImage        -> osrm-builder:<sha>           (india car, beckn-osrm)
-          #   dockerImageFoot    -> osrm-builder:<sha>-foot      (india walking)
+          #   dockerImage        -> osrm-builder:<sha>           (india + jordan car, beckn-osrm)
+          #   dockerImageFoot    -> osrm-builder:<sha>-foot      (india + jordan walking)
           #   dockerImageEu      -> osrm-builder:<sha>-eu        (finland + netherlands car)
           #   dockerImageEuFoot  -> osrm-builder:<sha>-eu-foot   (finland + netherlands walking)
-          #   dockerImageIndiaEu -> osrm-builder:<sha>-india-eu  (india + finland + netherlands car)
+          #   dockerImageIndiaEu -> osrm-builder:<sha>-india-eu  (india + jordan + finland + netherlands car)
           for spec in "dockerImage:" "dockerImageFoot:-foot" "dockerImageEu:-eu" "dockerImageEuFoot:-eu-foot" "dockerImageIndiaEu:-india-eu"; do
             pkg="${spec%%:*}"
             suffix="${spec#*:}"

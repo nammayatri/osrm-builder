@@ -367,6 +367,18 @@
         "url": "https://download.geofabrik.de/asia/india-latest.osm.pbf"
       }
     },
+    "jordan-latest": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-2tZgs2FdGB39GAKgsKJexoWljtBbRijxzGG2uZHxImQ=",
+        "type": "file",
+        "url": "https://download.geofabrik.de/asia/jordan-latest.osm.pbf"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://download.geofabrik.de/asia/jordan-latest.osm.pbf"
+      }
+    },
     "lowdown-src": {
       "flake": false,
       "locked": {
@@ -762,6 +774,7 @@
           "flake-parts"
         ],
         "india-latest": "india-latest",
+        "jordan-latest": "jordan-latest",
         "netherlands-latest": "netherlands-latest",
         "nixpkgs": [
           "common",
